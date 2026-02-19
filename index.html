@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlumConnect | Soutenance Individuelle Bloc 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Outfit:wght@300;500;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --alum-primary: #4338ca;
+            --alum-dark: #312e81;
+            --accent-sky: #0284c7;
+            --accent-green: #059669;
+            --accent-orange: #d97706;
+            --accent-red: #dc2626;
+            --glass-border: rgba(67, 56, 202, 0.12);
+            --card-shadow: 0 4px 20px -4px rgba(0,0,0,0.08);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; overflow: hidden; background: var(--bg-light); font-family: 'Inter', sans-serif; color: var(--text-main); }
+
+        /* HEADER */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            height: 56px; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 2rem; background: rgba(255,255,255,0.94); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border); box-shadow: 0 2px 20px rgba(67,56,202,0.07);
+        }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--alum-primary), var(--accent-sky));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .logo-sub { font-size: 0.7rem; font-weight: 500; color: var(--text-muted); display: block; }
+        .slide-counter { font-family: 'Fira Code', monospace; font-size: 0.88rem; color: var(--alum-primary); font-weight: 700; }
+        .header-center { font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+
+        /* PROGRESS */
+        .progress-bar { position: fixed; bottom: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--alum-primary), var(--accent-sky)); transition: width 0.4s ease; z-index: 200; }
+
+        /* SLIDES */
+        main { position: fixed; top: 56px; left: 0; right: 0; bottom: 52px; overflow: hidden; }
+        .slide {
+            position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+            padding: 1.4rem 3.5rem; opacity: 0; transform: translateX(70px);
+            transition: all 0.42s cubic-bezier(0.16,1,0.3,1); pointer-events: none;
+        }
+        .slide.active { opacity: 1; transform: translateX(0); pointer-events: all; }
+        .slide.prev { opacity: 0; transform: translateX(-70px); }
+
+        /* SLIDE HEADER */
+        .slide-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.2rem; }
+        .slide-title { font-family: 'Outfit', sans-serif; font-size: 1.75rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.03em; }
+        .section-badge {
+            display: inline-block; padding: 0.25rem 0.8rem; border-radius: 20px; font-size: 0.72rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em; background: var(--alum-primary); color: white; white-space: nowrap;
+        }
+        .section-badge.cr29 { background: linear-gradient(135deg, var(--alum-primary), var(--alum-dark)); }
+        .section-badge.cr30 { background: linear-gradient(135deg, var(--accent-sky), #0369a1); }
+        .section-badge.crit { background: linear-gradient(135deg, var(--accent-green), #047857); }
+        .section-badge.change { background: linear-gradient(135deg, var(--accent-orange), #b45309); }
+
+        /* GRIDS */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+        /* CARDS */
+        .card { background: var(--bg-white); border-radius: 12px; padding: 1.2rem; border: 1px solid var(--glass-border); box-shadow: var(--card-shadow); }
+        .card-title { font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--alum-primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.7rem; }
+        .card-accent   { border-left: 4px solid var(--alum-primary); }
+        .card-accent-sky   { border-left: 4px solid var(--accent-sky); }
+        .card-accent-green { border-left: 4px solid var(--accent-green); }
+        .card-accent-orange{ border-left: 4px solid var(--accent-orange); }
+        .card-accent-red   { border-left: 4px solid var(--accent-red); }
+
+        /* BOXES */
+        .info-box { background: rgba(2,132,199,0.06); border: 1px solid rgba(2,132,199,0.18); border-left: 4px solid var(--accent-sky); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.6rem 0; }
+        .info-box-title { font-size: 0.68rem; font-weight: 700; color: var(--accent-sky); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+        .success-box { background: rgba(5,150,105,0.06); border: 1px solid rgba(5,150,105,0.18); border-left: 4px solid var(--accent-green); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.6rem 0; }
+        .success-box-title { font-size: 0.68rem; font-weight: 700; color: var(--accent-green); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+        .warning-box { background: rgba(217,119,6,0.06); border: 1px solid rgba(217,119,6,0.18); border-left: 4px solid var(--accent-orange); border-radius: 10px; padding: 0.75rem 1rem; margin: 0.6rem 0; }
+        .warning-box-title { font-size: 0.68rem; font-weight: 700; color: var(--accent-orange); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+
+        /* TABLES */
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: white; border-radius: 10px; overflow: hidden; box-shadow: var(--card-shadow); }
+        th { background: var(--alum-primary); color: white; padding: 0.6rem 0.9rem; text-align: left; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        td { padding: 0.55rem 0.9rem; border-bottom: 1px solid rgba(67,56,202,0.06); font-size: 0.83rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) td { background: rgba(67,56,202,0.02); }
+        .td-green { color: var(--accent-green); font-weight: 600; }
+        .td-orange { color: var(--accent-orange); font-weight: 600; }
+        .td-bold { font-weight: 700; color: var(--alum-primary); }
+
+        /* PLANNING TABLE — color cells */
+        .cell-vert  { background: rgba(5,150,105,0.1)  !important; color: #065f46; font-weight: 700; }
+        .cell-orange{ background: rgba(217,119,6,0.1)  !important; color: #92400e; font-weight: 700; }
+        .cell-rouge { background: rgba(220,38,38,0.1)  !important; color: #991b1b; font-weight: 700; }
+
+        /* METRIC CARDS */
+        .metric-row { display: flex; gap: 1rem; }
+        .metric-card { flex: 1; background: linear-gradient(135deg, var(--alum-primary), var(--alum-dark)); color: white; border-radius: 12px; padding: 1.1rem; text-align: center; }
+        .metric-card.sky { background: linear-gradient(135deg, var(--accent-sky), #0369a1); }
+        .metric-card.green { background: linear-gradient(135deg, var(--accent-green), #047857); }
+        .metric-card.orange { background: linear-gradient(135deg, var(--accent-orange), #b45309); }
+        .metric-value { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1; }
+        .metric-label { font-size: 0.75rem; opacity: 0.88; margin-top: 0.3rem; }
+
+        /* FEATURE LIST */
+        .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.88rem; line-height: 1.4; }
+        .feature-list li::before { content: "▸"; color: var(--alum-primary); font-size: 0.85rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+        /* HERO */
+        .content-full { width: 100%; }
+        .text-center { text-align: center; }
+        .hero-title { font-family: 'Outfit', sans-serif; font-size: 3.6rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; color: var(--text-main); margin-bottom: 0.8rem; }
+        .hero-title .accent { background: linear-gradient(135deg, var(--alum-primary), var(--accent-sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { font-size: 1.1rem; color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.6; }
+        .criteria-pills { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+        .pill { padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; font-family: 'Fira Code', monospace; border: 1px solid; }
+        .pill-29 { background: rgba(67,56,202,0.08); color: var(--alum-primary); border-color: rgba(67,56,202,0.25); }
+        .pill-30 { background: rgba(2,132,199,0.08); color: var(--accent-sky); border-color: rgba(2,132,199,0.25); }
+
+        /* KANBAN BOARD */
+        .kanban-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+        .kanban-col { background: rgba(67,56,202,0.03); border-radius: 8px; padding: 0.4rem; border: 1px solid transparent; }
+        .kanban-col.active-col { background: rgba(67,56,202,0.07); border-color: rgba(67,56,202,0.2); border-style: dashed; }
+        .kanban-col-header { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.25rem 0.35rem 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .wip-badge { background: var(--alum-primary); color: white; font-size: 0.58rem; padding: 0.1rem 0.35rem; border-radius: 999px; }
+        .k-card { background: white; border-radius: 6px; padding: 0.45rem 0.55rem; margin-bottom: 0.3rem; border: 1px solid rgba(67,56,202,0.1); font-size: 0.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .k-card-us { font-weight: 700; color: var(--alum-primary); font-size: 0.65rem; margin-bottom: 0.12rem; }
+        .k-card-name { color: var(--text-main); font-weight: 600; }
+        .k-card-desc { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.15rem; }
+        .k-badge { display: inline-block; border-radius: 4px; padding: 0.1rem 0.3rem; font-size: 0.62rem; font-weight: 700; margin-top: 0.25rem; }
+        .k-badge-blocked { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .k-badge-ok      { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .k-badge-review  { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .k-badge-done    { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+        /* REALLOCATION FLOW */
+        .realloc-flow { display: flex; align-items: stretch; gap: 0; margin-top: 0.8rem; }
+        .realloc-step { flex: 1; background: white; border: 1px solid var(--glass-border); padding: 0.7rem 0.8rem; font-size: 0.8rem; text-align: center; }
+        .realloc-step:first-child { border-radius: 10px 0 0 10px; border-left: 4px solid var(--accent-orange); }
+        .realloc-step:last-child  { border-radius: 0 10px 10px 0; border-left: 4px solid var(--accent-green); }
+        .realloc-step.mid { border-left: 4px solid var(--alum-primary); }
+        .realloc-arrow { background: white; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; padding: 0 0.3rem; color: var(--text-muted); font-size: 1rem; }
+        .realloc-step-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+        .realloc-step-label.orange { color: var(--accent-orange); }
+        .realloc-step-label.blue   { color: var(--alum-primary); }
+        .realloc-step-label.green  { color: var(--accent-green); }
+        .realloc-step-value { font-weight: 600; color: var(--text-main); }
+        .realloc-step-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+        /* DECISION LOG */
+        .decision-log { background: white; border: 1px solid var(--glass-border); border-radius: 12px; overflow: hidden; box-shadow: var(--card-shadow); }
+        .decision-log-header { background: var(--alum-primary); color: white; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+        .decision-log-ref { font-family: 'Fira Code', monospace; font-size: 0.7rem; opacity: 0.8; }
+        .decision-log-body { display: grid; grid-template-columns: 1fr 1fr; }
+        .log-field { padding: 0.5rem 0.85rem; border-bottom: 1px solid rgba(67,56,202,0.06); }
+        .log-field:nth-child(odd) { border-right: 1px solid rgba(67,56,202,0.06); }
+        .log-field.full { grid-column: 1 / -1; background: rgba(5,150,105,0.05); border-bottom: none; }
+        .log-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: block; margin-bottom: 0.18rem; }
+        .log-value { font-size: 0.82rem; color: var(--text-main); }
+        .log-value.green { color: var(--accent-green); font-weight: 600; }
+
+        /* DAILY EXTRACT */
+        .daily-extract { background: white; border-radius: 12px; border: 1px solid var(--glass-border); overflow: hidden; box-shadow: var(--card-shadow); }
+        .daily-ext-header { background: #f1f5f9; border-bottom: 1px solid var(--glass-border); padding: 0.4rem 0.85rem; font-size: 0.68rem; font-weight: 600; color: var(--text-muted); display: flex; gap: 1rem; }
+        .daily-ext-body { padding: 0.55rem 0.75rem; display: flex; flex-direction: column; gap: 0.45rem; }
+        .d-row { display: flex; gap: 0.55rem; align-items: flex-start; }
+        .d-row.alert { background: rgba(217,119,6,0.05); border-radius: 6px; padding: 0.3rem 0.4rem; border-left: 3px solid var(--accent-orange); }
+        .d-avatar { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: white; flex-shrink: 0; margin-top: 0.1rem; }
+        .d-content { flex: 1; font-size: 0.75rem; line-height: 1.45; }
+        .d-name { font-weight: 700; color: var(--text-main); font-size: 0.78rem; }
+        .d-role { font-size: 0.62rem; color: var(--text-muted); font-weight: 400; margin-left: 0.3rem; }
+        .d-line { color: var(--text-muted); }
+        .d-blocked { color: var(--accent-orange); font-weight: 600; }
+        .d-decision-bar { background: rgba(5,150,105,0.08); border-top: 1px solid rgba(5,150,105,0.2); padding: 0.4rem 0.85rem; font-size: 0.75rem; }
+        .d-time { font-weight: 700; color: var(--accent-green); font-family: 'Fira Code', monospace; }
+
+        /* CHOICE CARDS */
+        .choice-card { border-radius: 10px; padding: 0.9rem 1rem; border: 1px solid; margin: 0.35rem 0; }
+        .choice-selected { background: rgba(5,150,105,0.06); border-color: rgba(5,150,105,0.25); border-left: 4px solid var(--accent-green); }
+        .choice-rejected { background: rgba(100,116,139,0.04); border-color: rgba(100,116,139,0.12); opacity: 0.6; }
+        .choice-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+        .choice-selected .choice-label { color: var(--accent-green); }
+        .choice-rejected .choice-label { color: var(--text-muted); }
+        .choice-text { font-size: 0.85rem; color: var(--text-main); }
+
+        /* LIMIT CARDS */
+        .limit-card { border-radius: 10px; padding: 0.9rem 1rem; border: 1px solid rgba(220,38,38,0.18); background: rgba(220,38,38,0.03); border-left: 4px solid var(--accent-red); }
+        .limit-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-red); margin-bottom: 0.25rem; }
+
+        /* RACI TABLE compact */
+        .raci-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; border-radius: 10px; overflow: hidden; box-shadow: var(--card-shadow); background: white; }
+        .raci-table th { background: var(--alum-primary); color: white; padding: 0.5rem 0.75rem; text-align: left; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .raci-table td { padding: 0.45rem 0.75rem; border-bottom: 1px solid rgba(67,56,202,0.06); }
+        .raci-table tr:last-child td { border-bottom: none; }
+        .raci-highlight { background: rgba(67,56,202,0.06) !important; }
+        .raci-a { background: linear-gradient(135deg, var(--alum-primary), var(--alum-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; font-family: 'Fira Code', monospace; }
+
+        /* NAV */
+        nav {
+            position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 0.9rem; z-index: 200;
+            background: rgba(255,255,255,0.96); backdrop-filter: blur(20px);
+            padding: 0.4rem 1.2rem; border-radius: 50px; border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 30px -8px rgba(67,56,202,0.2);
+        }
+        .nav-btn { background: transparent; border: none; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--alum-primary); transition: all 0.2s ease; font-size: 1.1rem; }
+        .nav-btn:hover { background: rgba(67,56,202,0.08); transform: scale(1.1); }
+        .nav-counter { font-family: 'Fira Code', monospace; font-size: 0.82rem; color: var(--text-muted); }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        .slide.active .card  { animation: fadeInUp 0.45s cubic-bezier(0.16,1,0.3,1) backwards; }
+        .slide.active .card:nth-child(1) { animation-delay: 0.06s; }
+        .slide.active .card:nth-child(2) { animation-delay: 0.13s; }
+        .slide.active .card:nth-child(3) { animation-delay: 0.20s; }
+        .slide.active table  { animation: fadeInUp 0.45s cubic-bezier(0.16,1,0.3,1) backwards; animation-delay: 0.08s; }
+        .slide.active .kanban-board { animation: fadeInUp 0.45s cubic-bezier(0.16,1,0.3,1) backwards; animation-delay: 0.05s; }
+        .slide.active .decision-log { animation: fadeInUp 0.45s cubic-bezier(0.16,1,0.3,1) backwards; animation-delay: 0.05s; }
+        .slide.active .daily-extract { animation: fadeInUp 0.45s cubic-bezier(0.16,1,0.3,1) backwards; animation-delay: 0.05s; }
+
+        /* PRINT */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            body, html { overflow: visible; height: auto; }
+            header { position: relative; }
+            main { position: relative; height: auto; overflow: visible; }
+            .slide { position: relative; opacity: 1 !important; transform: none !important; display: flex !important; page-break-after: always; break-after: page; min-height: 100vh; padding: 1.4rem 3.5rem; animation: none !important; pointer-events: all; }
+            .slide:last-child { page-break-after: avoid; }
+            nav, .progress-bar { display: none; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        p  { line-height: 1.5; }
+        small { font-size: 0.82em; color: var(--text-muted); }
+        strong { font-weight: 700; }
+        .mt-1 { margin-top: 0.6rem; }
+        .mt-2 { margin-top: 1.1rem; }
+        .gap-05 { gap: 0.5rem !important; }
+
+        /* BURN-DOWN CHART */
+        .burndown { display: flex; flex-direction: column; gap: 0.55rem; }
+        .bd-row { display: grid; grid-template-columns: 72px 1fr 52px; align-items: center; gap: 0.6rem; }
+        .bd-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); font-family: 'Fira Code', monospace; text-align: right; }
+        .bd-track { height: 28px; background: rgba(67,56,202,0.06); border-radius: 6px; overflow: hidden; position: relative; border: 1px solid rgba(67,56,202,0.1); }
+        .bd-fill  { height: 100%; border-radius: 5px; display: flex; align-items: center; padding-left: 0.5rem; transition: width 0.6s ease; }
+        .bd-fill.green  { background: linear-gradient(90deg, rgba(5,150,105,0.25), rgba(5,150,105,0.12)); border-right: 2px solid var(--accent-green); }
+        .bd-fill.orange { background: linear-gradient(90deg, rgba(217,119,6,0.22), rgba(217,119,6,0.08)); border-right: 2px solid var(--accent-orange); }
+        .bd-fill-text { font-size: 0.65rem; font-weight: 700; color: var(--accent-green); white-space: nowrap; }
+        .bd-fill-text.orange { color: var(--accent-orange); }
+        .bd-stat { font-family: 'Fira Code', monospace; font-size: 0.78rem; font-weight: 700; color: var(--text-main); }
+        .bd-stat.green  { color: var(--accent-green); }
+        .bd-stat.orange { color: var(--accent-orange); }
+        .bd-annotation { grid-column: 2; margin-top: -0.3rem; margin-bottom: 0.1rem; }
+        .bd-tag { display: inline-block; font-size: 0.62rem; background: rgba(67,56,202,0.08); color: var(--alum-primary); border: 1px solid rgba(67,56,202,0.18); border-radius: 4px; padding: 0.08rem 0.4rem; font-weight: 600; }
+        .bd-tag.orange { background: rgba(217,119,6,0.08); color: var(--accent-orange); border-color: rgba(217,119,6,0.2); }
+        .bd-tag.green  { background: rgba(5,150,105,0.08); color: var(--accent-green); border-color: rgba(5,150,105,0.2); }
+
+        /* SCORE CARD */
+        .score-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--card-shadow); }
+        .score-table th { background: var(--alum-primary); color: white; padding: 0.55rem 0.9rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
+        .score-table td { padding: 0.6rem 0.9rem; border-bottom: 1px solid rgba(67,56,202,0.06); font-size: 0.82rem; vertical-align: middle; }
+        .score-table tr:last-child td { border-bottom: none; }
+        .score-table tr:nth-child(even) td { background: rgba(67,56,202,0.018); }
+        .score-check { font-size: 1rem; color: var(--accent-green); font-weight: 700; text-align: center !important; }
+        .score-cr { font-family: 'Fira Code', monospace; font-size: 0.75rem; font-weight: 700; color: var(--alum-primary); white-space: nowrap; }
+        .score-ref { font-size: 0.7rem; color: var(--text-muted); font-family: 'Fira Code', monospace; white-space: nowrap; }
+
+        /* CONTRIBUTION INDIVIDUELLE */
+        .contrib-card { background: white; border-radius: 12px; padding: 1rem 1.1rem; border: 1px solid var(--glass-border); box-shadow: var(--card-shadow); border-top: 3px solid var(--alum-primary); }
+        .contrib-when { font-family: 'Fira Code', monospace; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .contrib-decision { font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.4rem; line-height: 1.3; }
+        .contrib-stake { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+        .contrib-result { font-size: 0.78rem; color: var(--accent-green); font-weight: 600; }
+        .contrib-trace { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem; font-style: italic; }
+
+        /* RETRO S/S/C */
+        .retro-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9rem; }
+        .retro-card { border-radius: 12px; padding: 1rem 1.1rem; border: 1px solid; }
+        .retro-card.start { background: rgba(5,150,105,0.05); border-color: rgba(5,150,105,0.2); border-top: 3px solid var(--accent-green); }
+        .retro-card.stop  { background: rgba(220,38,38,0.04); border-color: rgba(220,38,38,0.18); border-top: 3px solid var(--accent-red); }
+        .retro-card.cont  { background: rgba(67,56,202,0.05); border-color: rgba(67,56,202,0.15); border-top: 3px solid var(--alum-primary); }
+        .retro-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+        .retro-label.green { color: var(--accent-green); }
+        .retro-label.red   { color: var(--accent-red); }
+        .retro-label.blue  { color: var(--alum-primary); }
+        .retro-item { font-size: 0.8rem; padding: 0.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.4; }
+        .retro-item:last-child { border-bottom: none; }
+        .retro-why { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.1rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <div class="logo">AlumConnect</div>
+        <div class="logo-sub">RNCP39608 Bloc 4 — Soutenance individuelle</div>
+    </div>
+    <div class="header-center">Pilotage &amp; Coordination projet</div>
+    <div class="slide-counter" id="counter">01 / 12</div>
+</header>
+
+<div class="progress-bar" id="progress"></div>
+
+<main id="slides-container">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 0 — TITRE                                        -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide active">
+    <div class="content-full text-center">
+        <h1 class="hero-title">AlumConnect<br><span class="accent">Soutenance Individuelle</span></h1>
+        <p class="hero-subtitle">
+            <em>"72 % des étudiants EFREI cherchent un stage via LinkedIn sans résultat ciblé. AlumConnect résout ça."</em>
+        </p>
+        <div class="criteria-pills">
+            <span class="pill pill-29">Cr29.1 — Méthode</span>
+            <span class="pill pill-29">Cr29.2 — Planification</span>
+            <span class="pill pill-30">Cr30.1 — Outils collab.</span>
+            <span class="pill pill-30">Cr30.2 — Communication</span>
+            <span class="pill pill-30">Cr30.3 — Formation</span>
+        </div>
+        <div style="margin-top: 1.8rem; color: var(--text-muted); font-size: 0.92rem;">
+            Étudiant : <strong style="color: var(--text-main);">Oussama AKIR</strong>
+            &nbsp;·&nbsp; Rôle : <strong style="color: var(--text-main);">[PO / Dev back / Dev front / UX / QA]</strong>
+            &nbsp;·&nbsp; Module : AlumConnect
+        </div>
+        <div class="info-box" style="max-width: 680px; margin: 1rem auto 0; text-align: left;">
+            <div class="info-box-title">Ce que cet oral montre</div>
+            <p>L'analyse produit (personas, user stories, faisabilité) est dans l'E7. Cet oral se concentre uniquement sur <strong>comment j'ai piloté et coordonné le projet</strong> — les preuves de C29 et C30.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 1 — ÉQUIPE + CADRE PÉDAGOGIQUE (45 sec)         -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge">Notre équipe</span>
+            <h2 class="slide-title">5 personnes · 4 jours · RNCP39608 Bloc 4</h2>
+        </div>
+        <div class="grid-2">
+            <div>
+                <table class="raci-table">
+                    <thead>
+                        <tr>
+                            <th>Membre</th><th>Rôle</th><th>Domaine d'accountability</th><th>RACI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="raci-highlight">
+                            <td><strong>Yasmine</strong></td><td>PO + PM</td><td>Décisions produit, jalons, conflits</td><td><span class="raci-a">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Lucas</td><td>Dev front</td><td>React / Next.js, intégration API</td><td>R</td>
+                        </tr>
+                        <tr>
+                            <td>Pierre</td><td>Architecte</td><td>Architecture back + PostgreSQL</td><td><span class="raci-a">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sara</td><td>UX</td><td>Figma, design system, tests UX</td><td><span class="raci-a">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Anaïs</td><td>QA</td><td>Tests, documentation, E8 §4</td><td>R</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="warning-box mt-1" style="font-size: 0.8rem; margin-bottom: 0;">
+                    <div class="warning-box-title">Soutenance individuelle</div>
+                    <p>Je présente <strong>mes décisions personnelles</strong>, pas celles de l'équipe. Chaque choix ici est tracé dans l'E8 avec date, owner et impact.</p>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+                <div class="info-box" style="margin: 0;">
+                    <div class="info-box-title">Module — AlumConnect</div>
+                    <p>Réseau alumni EFREI dédié : mettre en relation étudiants et alumni pour stages, alternances et mentorat ciblé. Problème : 15 % de réponse cold-message LinkedIn. Cible MVP : 60 %.</p>
+                </div>
+                <div class="success-box" style="margin: 0;">
+                    <div class="success-box-title">Livrables déposés ✓</div>
+                    <p><strong>E7</strong> — rapport produit (personas, US, faisabilité) &nbsp;·&nbsp; <strong>E8</strong> — rapport pilotage &nbsp;·&nbsp; déposés avant J4 17h00</p>
+                </div>
+                <div class="card card-accent" style="font-size: 0.82rem; padding: 0.85rem 1rem;">
+                    <div class="card-title">Critères évalués aujourd'hui</div>
+                    <div class="criteria-pills" style="justify-content: flex-start; margin-top: 0.4rem;">
+                        <span class="pill pill-29">Cr29.1 — Méthode</span>
+                        <span class="pill pill-29">Cr29.2 — Planification</span>
+                        <span class="pill pill-30">Cr30.1 — Outils</span>
+                        <span class="pill pill-30">Cr30.2 — Communication</span>
+                        <span class="pill pill-30">Cr30.3 — Formation</span>
+                    </div>
+                    <p style="margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-muted);">L'analyse produit est dans l'E7. Cet oral porte uniquement sur C29 et C30.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 2 — LE MODULE : CE QU'ON A CONSTRUIT (30 sec)   -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge cr30">Module</span>
+            <h2 class="slide-title">AlumConnect — ce qu'on a construit</h2>
+        </div>
+        <div class="grid-2">
+            <div>
+                <div class="metric-row" style="margin-bottom: 0.9rem;">
+                    <div class="metric-card orange">
+                        <div class="metric-value">15 %</div>
+                        <div class="metric-label">Taux de réponse cold-message LinkedIn</div>
+                    </div>
+                    <div class="metric-card sky">
+                        <div class="metric-value">45 min</div>
+                        <div class="metric-label">Pour trouver 3 contacts alumni pertinents</div>
+                    </div>
+                    <div class="metric-card green">
+                        <div class="metric-value">60 %</div>
+                        <div class="metric-label">Taux de réponse cible avec AlumConnect</div>
+                    </div>
+                </div>
+                <div class="card card-accent-sky" style="font-size: 0.85rem;">
+                    <div class="card-title">Must livrées — 12 / 15 US ✓</div>
+                    <ul class="feature-list">
+                        <li>Auth sécurisée + profils alumni et étudiant</li>
+                        <li>Filtre alumni par secteur, compétence, disponibilité</li>
+                        <li>Messagerie contextualisée (objet + durée attendue)</li>
+                        <li>Dashboard étudiant — suivi des échanges</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+                <div class="warning-box" style="margin: 0;">
+                    <div class="warning-box-title">Coupées assumées — Kill Your Darlings</div>
+                    <p>
+                        <strong>US07 — Matching IA :</strong> estimée 1 J/H, réestimée 3 J/H après proto. Coupée J3 lors du Change Request. Documentée roadmap V2.<br>
+                        <strong>US10 — Notation alumni :</strong> déclassée Should→Could J2 PM pour absorber le retard maquettes.<br>
+                        <strong>US13 — Export CSV :</strong> Could, coupée J4 pour libérer du temps E7/E8.
+                    </p>
+                </div>
+                <div class="success-box" style="margin: 0;">
+                    <div class="success-box-title">Transition</div>
+                    <p><strong>12 / 15 US livrées.</strong> Les 3 coupures sont des décisions de pilotage tracées — pas des oublis. Je vais maintenant vous montrer comment on a conduit ce projet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 2 — MA CONTRIBUTION INDIVIDUELLE (45 sec) [NEW]  -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge" style="background: linear-gradient(135deg, #7c3aed, #4338ca);">Individuel</span>
+            <h2 class="slide-title">Ce que J'AI décidé — 3 moments tracés dans l'E8</h2>
+        </div>
+        <div class="grid-3">
+            <div class="contrib-card">
+                <div class="contrib-when">J1 · 14h30</div>
+                <div class="contrib-decision">Backlog 47 US → 15 US en 30 min</div>
+                <div class="contrib-stake">En jeu : sans priorisation, le projet dérivait sur 20+ US non livrables en 4 jours.</div>
+                <div class="contrib-result">→ Workshop MoSCoW animé. 15 US actives. Zéro débat de priorité ensuite.</div>
+                <div class="contrib-trace">Preuve : session MoSCoW tracée · Notion backlog J1 soir · E8 §2.1</div>
+            </div>
+            <div class="contrib-card">
+                <div class="contrib-when">J2 · 10h10</div>
+                <div class="contrib-decision">Réallocation Anaïs → Lucas (bloqué 2 h sur JOIN)</div>
+                <div class="contrib-stake">En jeu : US-09 (auth PostgreSQL) bloquait 3 autres US en dépendance.</div>
+                <div class="contrib-result">→ Décision du board, sans réunion. US-09 livrée 12h05. Jalon J2 tenu.</div>
+                <div class="contrib-trace">Preuve : decision log J2 #3 · board Notion snapshot · E8 §3.2</div>
+            </div>
+            <div class="contrib-card">
+                <div class="contrib-when">J3 · 12h30</div>
+                <div class="contrib-decision">Recommandation Option A — filtres avancés sans IA</div>
+                <div class="contrib-stake">En jeu : client demande IA. 3 options comparées. 0,5 J/H budget restant.</div>
+                <div class="contrib-result">→ Option A défendue et acceptée. 80 % du besoin couvert. IA en V2.</div>
+                <div class="contrib-trace">Preuve : T1 Change Request signé · decision log J3 #6 · E8 §3.4</div>
+            </div>
+        </div>
+        <div class="success-box mt-2">
+            <div class="success-box-title">Compétence personnelle développée</div>
+            <p>Décider avec 80 % d'information sous contrainte de temps. Avant ce module : demander plus de données avant de trancher. Après J3 : formuler 3 options comparables en 30 min et recommander sans attendre la certitude.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 3 — Cr29.1 : MÉTHODE + RISQUES (1 min)          -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge cr29">Cr29.1</span>
+            <h2 class="slide-title">Pourquoi Scrum adapté — et pas autre chose</h2>
+        </div>
+        <div class="grid-2">
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critère de choix</th>
+                            <th>Scrum pur</th>
+                            <th>Kanban pur</th>
+                            <th style="background: rgba(67,56,202,0.85);">Hybride retenu ✓</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Incertitude technique</strong></td>
+                            <td class="td-green">Adapté</td>
+                            <td class="td-orange">Risqué (pas de deadline)</td>
+                            <td class="td-green">Backlog vivant, MoSCoW révisable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scope inconnu (47 US J1)</strong></td>
+                            <td class="td-green">Sprint = priorisation forcée</td>
+                            <td class="td-orange">Dérive scope possible</td>
+                            <td class="td-green">Sprint journée + MoSCoW strict</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Équipe junior (1re fois Agile)</strong></td>
+                            <td class="td-orange">Cérémonies lourdes</td>
+                            <td class="td-green">Simple</td>
+                            <td class="td-green">Daily 15 min, pit stop 2×/j</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Changement client probable</strong></td>
+                            <td class="td-green">Adapté</td>
+                            <td class="td-orange">Pas de protocole</td>
+                            <td class="td-green">Protocole 30-30-30 préparé J1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+                <div class="card card-accent-orange" style="font-size: 0.82rem;">
+                    <div class="card-title">Risque 1 — Dérive scope</div>
+                    <p><strong>47 US ingérables en 4 jours.</strong><br>Action J1 : MoSCoW strict, 3 Must max. 47 US → 15 en 30 min.<br><small>Preuve : backlog Notion J1 soir, session MoSCoW tracée.</small></p>
+                </div>
+                <div class="card card-accent-orange" style="font-size: 0.82rem;">
+                    <div class="card-title">Risque 2 — Compétence PostgreSQL</div>
+                    <p><strong>Lucas (front) sans expérience DB relationnelle.</strong><br>Action J2 : pair-prog Pierre → Lucas, 1 h. Lucas autonome l'après-midi.<br><small>Preuve : journal de bord J2, planning réel, 0 blocage DB ensuite.</small></p>
+                </div>
+                <div class="success-box" style="margin: 0;">
+                    <div class="success-box-title">Résultat Cr29.1</div>
+                    <p>Méthode justifiée sur le contexte réel (pas sur une définition générique). R1 résolu avant J2. R2 résolu J2 matin.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 3 — Cr29.2 : PLANNING PRÉVU / RÉALISÉ (1.5 min) -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge cr29">Cr29.2</span>
+            <h2 class="slide-title">Planning prévu vs réalisé — jalons mesurés</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Jalon</th>
+                    <th>Prévu</th>
+                    <th>Réalisé</th>
+                    <th>Écart</th>
+                    <th>Décision prise</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>J1</strong> — Interviews + Personas + MoSCoW</td>
+                    <td>6 h</td>
+                    <td>5 h 30</td>
+                    <td class="cell-vert">−30 min</td>
+                    <td>Avance réinvestie en session MoSCoW approfondie</td>
+                </tr>
+                <tr>
+                    <td><strong>J2 matin</strong> — Proto technique + auth</td>
+                    <td>3 h</td>
+                    <td>4 h 30</td>
+                    <td class="cell-orange">+1 h 30</td>
+                    <td>Pair-prog Pierre→Lucas. Perte absorbée par gain J2 PM</td>
+                </tr>
+                <tr>
+                    <td><strong>J2 PM</strong> — Maquettes Figma (3 écrans)</td>
+                    <td>4 h</td>
+                    <td>5 h 15</td>
+                    <td class="cell-orange">+1 h 15</td>
+                    <td>US10 (notation alumni) coupée — déplacée Should→Could</td>
+                </tr>
+                <tr>
+                    <td><strong>J3</strong> — Change Request client</td>
+                    <td>0 h prévu</td>
+                    <td>1 h 30</td>
+                    <td class="cell-orange">+1 h 30</td>
+                    <td>30-30-30 exécuté. US07 matching IA → V2. T1 signé.</td>
+                </tr>
+                <tr>
+                    <td><strong>J4</strong> — E7 / E8 finalisation</td>
+                    <td>8 h</td>
+                    <td>7 h</td>
+                    <td class="cell-vert">−1 h</td>
+                    <td>Scope réduit J3 a libéré du temps rédaction</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="grid-2 mt-2">
+            <div class="warning-box" style="margin: 0;">
+                <div class="warning-box-title">Capacité réelle planifiée</div>
+                <p><strong>16 h / personne</strong> sur 4 jours — pas 32 h. Daily, transitions et imprévus déduits dès J1. Lucas identifié à risque moyen (novice PostgreSQL). Sara désignée buffer UX.</p>
+            </div>
+            <div class="success-box" style="margin: 0;">
+                <div class="success-box-title">Bilan Cr29.2</div>
+                <p>3 jalons avec écart mesurable. 0 surprise ignorée. <strong>12 / 15 US livrées.</strong> E7 + E8 déposés avant 17h J4. Les écarts n'ont pas été cachés — ils sont la preuve du suivi.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 5 — Cr29.2 : VÉLOCITÉ J1→J4 (45 sec) [NEW]      -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge cr29">Cr29.2</span>
+            <h2 class="slide-title">Vélocité J1→J4 — livraison mesurée chaque soir</h2>
+        </div>
+        <div class="grid-2">
+            <div>
+                <div class="burndown">
+                    <!-- J1 soir -->
+                    <div class="bd-row">
+                        <div class="bd-label">J1 soir</div>
+                        <div class="bd-track"><div class="bd-fill green" style="width: 20%;"><span class="bd-fill-text">3 US Done</span></div></div>
+                        <div class="bd-stat green">3/15</div>
+                    </div>
+                    <div class="bd-row">
+                        <div></div>
+                        <div class="bd-annotation"><span class="bd-tag">MoSCoW → 47 US → 15 US actives</span> <span class="bd-tag green">Scope verrouillé</span></div>
+                        <div></div>
+                    </div>
+                    <!-- J2 matin -->
+                    <div class="bd-row">
+                        <div class="bd-label">J2 matin</div>
+                        <div class="bd-track"><div class="bd-fill green" style="width: 30%;"><span class="bd-fill-text">4 US Done</span></div></div>
+                        <div class="bd-stat green">4/15</div>
+                    </div>
+                    <div class="bd-row">
+                        <div></div>
+                        <div class="bd-annotation"><span class="bd-tag green">Pair-prog Pierre→Lucas : +1 dev opérationnel</span></div>
+                        <div></div>
+                    </div>
+                    <!-- J2 soir -->
+                    <div class="bd-row">
+                        <div class="bd-label">J2 soir</div>
+                        <div class="bd-track"><div class="bd-fill green" style="width: 53%;"><span class="bd-fill-text">8 US Done</span></div></div>
+                        <div class="bd-stat green">8/15</div>
+                    </div>
+                    <!-- J3 soir -->
+                    <div class="bd-row">
+                        <div class="bd-label">J3 soir</div>
+                        <div class="bd-track"><div class="bd-fill orange" style="width: 60%;"><span class="bd-fill-text orange">9 US Done</span></div></div>
+                        <div class="bd-stat orange">9/15</div>
+                    </div>
+                    <div class="bd-row">
+                        <div></div>
+                        <div class="bd-annotation"><span class="bd-tag orange">Change Request 11h30 → US07 coupée (3 J/H)</span> <span class="bd-tag orange">Vitesse réduite</span></div>
+                        <div></div>
+                    </div>
+                    <!-- J4 17h -->
+                    <div class="bd-row">
+                        <div class="bd-label">J4 17h</div>
+                        <div class="bd-track"><div class="bd-fill green" style="width: 80%;"><span class="bd-fill-text">12 US Done</span></div></div>
+                        <div class="bd-stat green">12/15</div>
+                    </div>
+                    <div class="bd-row">
+                        <div></div>
+                        <div class="bd-annotation"><span class="bd-tag green">3 US → V2 documentées roadmap</span> <span class="bd-tag green">E7+E8 déposés ✓</span></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+                <div class="card card-accent" style="font-size: 0.82rem;">
+                    <div class="card-title">Lecture du graphe</div>
+                    <ul class="feature-list">
+                        <li><strong>Chaque soir :</strong> pit stop Yasmine — cartes Done comptées, burn-up mis à jour</li>
+                        <li><strong>Orange J3 :</strong> Change Request a ralenti d'1 US la livraison prévue</li>
+                        <li><strong>12/15 US :</strong> les 3 coupées étaient des Should/Could, assumées</li>
+                        <li><strong>Zéro surprise J4 :</strong> le ralentissement était visible J3 soir et traité</li>
+                    </ul>
+                </div>
+                <div class="info-box" style="margin: 0;">
+                    <div class="info-box-title">Capacité réelle planifiée dès J1</div>
+                    <p><strong>16 h/personne</strong> sur 4 jours — pas 32 h. Daily, transitions et imprévus déduits. Lucas identifié à risque moyen. Sara désignée buffer UX.</p>
+                </div>
+                <div class="success-box" style="margin: 0;">
+                    <div class="success-box-title">Preuve Cr29.2 — suivi continu</div>
+                    <p>Le planning n'est pas parfait : il est <strong>piloté</strong>. Chaque écart a une décision datée dans le log J1→J4.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 6 — Cr29.2 : AJUSTEMENT CLÉ — CHANGE REQUEST    -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge change">Cr29.2 + Cr30</span>
+            <h2 class="slide-title">Change Request J3 — décision tracée en 1 h 30</h2>
+        </div>
+        <div class="grid-2">
+            <!-- Left: decision log -->
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 0.5rem;">Decision Log — entrée #6 · J3 · 13h00</div>
+                <div class="decision-log">
+                    <div class="decision-log-header">
+                        <span>Change Request #1 — Matching IA</span>
+                        <span class="decision-log-ref">log_j3_#6.md</span>
+                    </div>
+                    <div class="decision-log-body">
+                        <div class="log-field">
+                            <span class="log-label">Écart constaté</span>
+                            <span class="log-value">Client demande matching IA sans modifier délai ni budget</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Cause principale</span>
+                            <span class="log-value">Estimation US07 : 1 J/H → réestimé 3 J/H après proto</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Décision prise</span>
+                            <span class="log-value">Option A : filtres avancés sans IA. IA documentée roadmap V2</span>
+                        </div>
+                        <div class="log-field">
+                            <span class="log-label">Owner</span>
+                            <span class="log-value">Yasmine (PO) — validé équipe complète</span>
+                        </div>
+                        <div class="log-field full">
+                            <span class="log-label">Vérification J+1 (J4 matin)</span>
+                            <span class="log-value green">✓ Filtres avancés livrés J4 14h. MVP complet sans IA. T1 Change Request signé.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right: 3 options -->
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 0.5rem;">Analyse d'impact — 3 options comparées (30 min)</div>
+                <div class="choice-card choice-rejected">
+                    <div class="choice-label">Option B — rejetée</div>
+                    <div class="choice-text">API OpenAI embeddings. +20 % scope, +20 €/mois. Livraison J4 improbable. Risque MVP incomplet.</div>
+                </div>
+                <div class="choice-card choice-rejected">
+                    <div class="choice-label">Option C — rejetée</div>
+                    <div class="choice-text">Couper messagerie pour construire l'IA. Sacrifie une Must confirmée. Valeur utilisateur détruite.</div>
+                </div>
+                <div class="choice-card choice-selected">
+                    <div class="choice-label">Option A — retenue ✓</div>
+                    <div class="choice-text"><strong>Filtres avancés sans IA.</strong> 0 € surcoût. 80 % du besoin utilisateur couvert. IA documentée en roadmap V2. Livrable J4 garanti.</div>
+                </div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.4rem;">Formalisé : T1 Change Request signé · Decision log J3 entrée #6 · Board mis à jour 13h05</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 5 — Cr30.1 : BOARD + RÉALLOCATION (1.5 min)     -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge cr30">Cr30.1</span>
+            <h2 class="slide-title">Board Kanban — J2 · 10h · Décision venue du board</h2>
+        </div>
+        <!-- Board -->
+        <div class="kanban-board">
+            <!-- Backlog -->
+            <div class="kanban-col">
+                <div class="kanban-col-header">Backlog</div>
+                <div class="k-card">
+                    <div class="k-card-us">US-12</div>
+                    <div class="k-card-name">Yasmine</div>
+                    <div class="k-card-desc">Notifs email relance</div>
+                </div>
+                <div class="k-card">
+                    <div class="k-card-us">US-13</div>
+                    <div class="k-card-name">Anaïs</div>
+                    <div class="k-card-desc">Export CSV contacts</div>
+                </div>
+            </div>
+            <!-- À faire -->
+            <div class="kanban-col">
+                <div class="kanban-col-header">À faire</div>
+                <div class="k-card">
+                    <div class="k-card-us">US-10</div>
+                    <div class="k-card-name">Sara</div>
+                    <div class="k-card-desc">Notation alumni</div>
+                </div>
+                <div class="k-card">
+                    <div class="k-card-us">US-14</div>
+                    <div class="k-card-name">Pierre</div>
+                    <div class="k-card-desc">Doc API endpoints</div>
+                </div>
+            </div>
+            <!-- En cours — ACTIVE COL -->
+            <div class="kanban-col active-col">
+                <div class="kanban-col-header">
+                    En cours
+                    <span class="wip-badge">WIP ≤ 2</span>
+                </div>
+                <div class="k-card">
+                    <div class="k-card-us">US-09 — Lucas</div>
+                    <div class="k-card-name">Auth PostgreSQL</div>
+                    <div class="k-card-desc">JOIN query alumni_profile</div>
+                    <div><span class="k-badge k-badge-blocked">⚠ bloqué 2 h</span></div>
+                </div>
+                <div class="k-card">
+                    <div class="k-card-us">US-11 — Pierre</div>
+                    <div class="k-card-name">API polling</div>
+                    <div class="k-card-desc">Messages async</div>
+                    <div><span class="k-badge k-badge-ok">✓ en bonne voie</span></div>
+                </div>
+            </div>
+            <!-- À valider -->
+            <div class="kanban-col">
+                <div class="kanban-col-header">À valider</div>
+                <div class="k-card">
+                    <div class="k-card-us">US-06 — Sara</div>
+                    <div class="k-card-name">Wireframes écran 3</div>
+                    <div><span class="k-badge k-badge-review">🔍 review Yasmine</span></div>
+                </div>
+            </div>
+            <!-- Done -->
+            <div class="kanban-col">
+                <div class="kanban-col-header">Done</div>
+                <div class="k-card">
+                    <div class="k-card-us">US-01</div><div class="k-card-name">Auth JWT</div>
+                    <div><span class="k-badge k-badge-done">✓ done</span></div>
+                </div>
+                <div class="k-card">
+                    <div class="k-card-us">US-02</div><div class="k-card-name">Profil alumni</div>
+                    <div><span class="k-badge k-badge-done">✓ done</span></div>
+                </div>
+                <div class="k-card">
+                    <div class="k-card-us">US-03</div><div class="k-card-name">Filtres basiques</div>
+                    <div><span class="k-badge k-badge-done">✓ done</span></div>
+                </div>
+            </div>
+        </div>
+        <!-- Réallocation flow -->
+        <div class="realloc-flow mt-2">
+            <div class="realloc-step">
+                <div class="realloc-step-label orange">10 h 05</div>
+                <div class="realloc-step-value">Badge ⚠ détecté</div>
+                <div class="realloc-step-sub">US-09 Lucas — bloqué 2 h sur JOIN query</div>
+            </div>
+            <div class="realloc-arrow">→</div>
+            <div class="realloc-step mid">
+                <div class="realloc-step-label blue">10 h 10</div>
+                <div class="realloc-step-value">Décision Yasmine</div>
+                <div class="realloc-step-sub">Anaïs (sans carte en cours) → renfort Lucas 1 h</div>
+            </div>
+            <div class="realloc-arrow">→</div>
+            <div class="realloc-step mid">
+                <div class="realloc-step-label blue">10 h 10</div>
+                <div class="realloc-step-value">Tracé decision log #3</div>
+                <div class="realloc-step-sub">Owner : Yasmine · Vérif : J2 12 h</div>
+            </div>
+            <div class="realloc-arrow">→</div>
+            <div class="realloc-step">
+                <div class="realloc-step-label green">12 h 05</div>
+                <div class="realloc-step-value">US-09 livrée ✓</div>
+                <div class="realloc-step-sub">Perte nette : 20 min. Jalon J2 tenu.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 6 — Cr30.2 + Cr30.3 : DAILY + FORMATION (1.5 min) -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge cr30">Cr30.2 + Cr30.3</span>
+            <h2 class="slide-title">Communication prouvée · Formation mesurée</h2>
+        </div>
+        <div class="grid-2">
+            <!-- Left: daily extract -->
+            <div>
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 0.5rem;">Daily J2 · 9 h 15 · Teams #daily-alumconnect · 8 min</div>
+                <div class="daily-extract">
+                    <div class="daily-ext-header">
+                        <span>5 personnes</span>
+                        <span>Format : Hier / Aujourd'hui / Blocage</span>
+                        <span>4 / 4 jours documentés</span>
+                    </div>
+                    <div class="daily-ext-body">
+                        <div class="d-row">
+                            <div class="d-avatar" style="background: #4338ca;">Y</div>
+                            <div class="d-content">
+                                <span class="d-name">Yasmine</span><span class="d-role">PO</span><br>
+                                <span class="d-line">Hier RACI + backlog (47→15 US) · Auj CDC v1 avec Pierre · </span><span style="color: var(--accent-green); font-size: 0.72rem;">Blocage : aucun</span>
+                            </div>
+                        </div>
+                        <div class="d-row alert">
+                            <div class="d-avatar" style="background: #0284c7;">L</div>
+                            <div class="d-content">
+                                <span class="d-name">Lucas</span><span class="d-role">Dev back</span><br>
+                                <span class="d-line">Hier schéma BDD v1 · Auj module auth PostgreSQL · </span>
+                                <span class="d-blocked">⚠ JOIN query complexe — besoin Pierre 30 min</span>
+                            </div>
+                        </div>
+                        <div class="d-row">
+                            <div class="d-avatar" style="background: #059669;">P</div>
+                            <div class="d-content">
+                                <span class="d-name">Pierre</span><span class="d-role">Architecte</span><br>
+                                <span class="d-line">Hier schéma 6 couches · Auj CDC §3 · Blocage : aucun · </span><span style="color: var(--accent-green); font-size: 0.72rem;">OK pair-prog 9h30</span>
+                            </div>
+                        </div>
+                        <div class="d-row">
+                            <div class="d-avatar" style="background: #d97706;">S</div>
+                            <div class="d-content">
+                                <span class="d-name">Sara</span><span class="d-role">UX</span> · <span class="d-line">Figma 3 écrans hier · Composants React aujourd'hui · Blocage : aucun</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-decision-bar">
+                        <span class="d-time">9 h 25</span> — Décision Yasmine : Pierre en pair-prog Lucas 9h30–10h · Tracé log #1 · <strong style="color: var(--accent-green);">Query résolue 10h05. Module auth livré J2 16h.</strong>
+                    </div>
+                </div>
+                <div class="warning-box mt-1" style="font-size: 0.8rem; margin-bottom: 0;">
+                    <div class="warning-box-title">Désaccord résolu — J2 · Architecture</div>
+                    <p>Lucas vs Pierre : microservices vs monolithe. 45 min de débat. <strong>RACI tranche : Pierre = A sur architecture.</strong> Décision monolithe — log J2 #2. Zéro vote, zéro arbitrage externe.</p>
+                </div>
+            </div>
+            <!-- Right: formation -->
+            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em;">Cr30.3 — 3 actions de formation</div>
+                <div class="card card-accent" style="font-size: 0.82rem; padding: 0.85rem 1rem;">
+                    <div class="card-title">Action 1 — PostgreSQL (Cr30.3)</div>
+                    <p><strong>Gap :</strong> Lucas sans expérience DB relationnelle — risque blocage J2 PM.<br>
+                    <strong>Action :</strong> Pair-prog Pierre → Lucas, 1 h J2 matin.<br>
+                    <strong>Avant :</strong> Lucas bloqué 2 h · <strong>Après :</strong> autonome J2 PM, blocage J2 soir résolu seul en 20 min.</p>
+                </div>
+                <div class="card card-accent-sky" style="font-size: 0.82rem; padding: 0.85rem 1rem;">
+                    <div class="card-title">Action 2 — MoSCoW (Cr30.3)</div>
+                    <p><strong>Gap :</strong> 47 US, aucun consensus sur les priorités.<br>
+                    <strong>Action :</strong> Workshop Yasmine, 30 min J1. Timer 5 min / US, vote équipe.<br>
+                    <strong>Avant :</strong> 47 US ingérables · <strong>Après :</strong> 15 US actives, zéro débat ultérieur sur priorités.</p>
+                </div>
+                <div class="card card-accent-green" style="font-size: 0.82rem; padding: 0.85rem 1rem;">
+                    <div class="card-title">Action 3 — Change Request (Cr30.3)</div>
+                    <p><strong>Gap :</strong> Équipe sans protocole de gestion de changement client.<br>
+                    <strong>Action :</strong> Brief T1 + 30-30-30 J1, appliqué en conditions réelles J3.<br>
+                    <strong>Avant :</strong> risque panique · <strong>Après :</strong> CR traité structurellement en 1 h 30.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 10 — RÉTROSPECTIVE S/S/C (45 sec) [NEW]          -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge" style="background: linear-gradient(135deg, #059669, #047857);">Rétrospective</span>
+            <h2 class="slide-title">Start / Stop / Continue — ce qu'on ferait différemment</h2>
+        </div>
+        <div class="retro-grid">
+            <div class="retro-card start">
+                <div class="retro-label green">▶ Start</div>
+                <div class="retro-item">
+                    Canal <strong>#decisions</strong> dès J1, pas J2
+                    <div class="retro-why">→ 3 décisions orales J1 non tracées, retrouvées en J2 avec ambiguïtés</div>
+                </div>
+                <div class="retro-item">
+                    Définir le <strong>DoD (Definition of Done)</strong> par US avant de coder
+                    <div class="retro-why">→ US-06 validée avec 2 interprétations différentes entre Sara et Yasmine</div>
+                </div>
+                <div class="retro-item">
+                    <strong>Estimation en J/H</strong> dès le backlog J1, pas en "points abstraits"
+                    <div class="retro-why">→ US07 sous-estimée (1 J/H annoncé, 3 J/H réels) — cause principale du CR</div>
+                </div>
+            </div>
+            <div class="retro-card stop">
+                <div class="retro-label red">■ Stop</div>
+                <div class="retro-item">
+                    <strong>Messages WhatsApp</strong> pour des décisions de projet
+                    <div class="retro-why">→ Canal non officiel, non tracé, source de dérive de décisions</div>
+                </div>
+                <div class="retro-item">
+                    <strong>Réunions sans décision</strong> tracée dans le log &lt; 1 h
+                    <div class="retro-why">→ Discussion J2 architecture : 45 min, résumé écrit J3 matin — trop tard</div>
+                </div>
+                <div class="retro-item">
+                    Planifier à <strong>32 h/personne</strong> sans déduire les transitions
+                    <div class="retro-why">→ Planning initial irréaliste corrigé J1 soir seulement</div>
+                </div>
+            </div>
+            <div class="retro-card cont">
+                <div class="retro-label blue">◆ Continue</div>
+                <div class="retro-item">
+                    <strong>Pit stop soir</strong> — Yasmine vérifie Done + burn-up chaque soir
+                    <div class="retro-why">→ Anomalie J3 détectée à 18h, pas à 9h J4. Réaction possible.</div>
+                </div>
+                <div class="retro-item">
+                    <strong>Pair-prog</strong> pour former plutôt que bloquer
+                    <div class="retro-why">→ 2 h investies J2 = 0 h de blocage PostgreSQL les 2 jours suivants</div>
+                </div>
+                <div class="retro-item">
+                    <strong>RACI comme arbitre</strong> sur les désaccords techniques
+                    <div class="retro-why">→ Conflit architecture résolu en 10 min — sans vote, sans escalade</div>
+                </div>
+            </div>
+        </div>
+        <div class="info-box mt-2" style="margin-bottom: 0;">
+            <div class="info-box-title">Ce que cette rétrospective prouve</div>
+            <p>Une équipe qui identifie ses erreurs <strong>par nom, date et impact</strong> est une équipe qui a vraiment piloté — pas une équipe qui déclare que "tout s'est bien passé."</p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 11 — CARTE DE SCORE JURY (45 sec) [NEW]         -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge" style="background: linear-gradient(135deg, #1e3a5f, #4338ca);">Jury</span>
+            <h2 class="slide-title">5 critères — 5 preuves — tout est traçable</h2>
+        </div>
+        <table class="score-table">
+            <thead>
+                <tr>
+                    <th style="width: 32px;">✓</th>
+                    <th style="width: 90px;">Critère</th>
+                    <th>Preuve en une phrase</th>
+                    <th style="width: 200px;">Où la trouver</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="score-check">✓</td>
+                    <td><span class="score-cr">Cr29.1</span></td>
+                    <td>Scrum adapté justifié sur 4 critères contextuels. 2 risques identifiés J1, adressés avant J2 PM. Alternative Kanban écartée — flux séquentiel non adapté à l'incertitude technique.</td>
+                    <td class="score-ref">Slide 3 · E8 §3.1 · decision log J1</td>
+                </tr>
+                <tr>
+                    <td class="score-check">✓</td>
+                    <td><span class="score-cr">Cr29.2</span></td>
+                    <td>5 jalons mesurés, 3 ajustements tracés avec cause + décision + vérification. Change Request formel J3 (T1 signé). 12/15 US livrées — 3 coupées, documentées roadmap V2.</td>
+                    <td class="score-ref">Slides 4-6 · Decision log J1→J4 · T1 CR</td>
+                </tr>
+                <tr>
+                    <td class="score-check">✓</td>
+                    <td><span class="score-cr">Cr30.1</span></td>
+                    <td>Board Kanban 5 colonnes, WIP limité. 1 réallocation tracée J2 10h10 — badge bloqué détecté → décision Yasmine → Anaïs renfort → US-09 livrée 12h05. Jalon tenu.</td>
+                    <td class="score-ref">Slide 7 · Board Notion snapshot · E8 §4.1</td>
+                </tr>
+                <tr>
+                    <td class="score-check">✓</td>
+                    <td><span class="score-cr">Cr30.2</span></td>
+                    <td>4 daily documentés J1→J4, 9h15, format Hier/Auj/Blocage, 8 min. 1 désaccord résolu par RACI (architecture J2). 0 décision orale sans trace écrite &lt; 1 h (règle J2).</td>
+                    <td class="score-ref">Slide 8 · Journal E8 §4.2 · Teams #decisions</td>
+                </tr>
+                <tr>
+                    <td class="score-check">✓</td>
+                    <td><span class="score-cr">Cr30.3</span></td>
+                    <td>3 actions formation avec effet mesuré &lt; 24 h : PostgreSQL (Lucas autonome J2 PM), MoSCoW (47→15 US en 30 min, 0 débat ensuite), CR T1 (changement traité structurellement en 1h30).</td>
+                    <td class="score-ref">Slide 8 · E8 §4.3 · Journal de bord</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="success-box mt-2" style="margin-bottom: 0;">
+            <div class="success-box-title">Message au jury</div>
+            <p>Chaque ligne de ce tableau pointe vers une preuve physique dans l'E8. Je suis prêt à ouvrir n'importe quelle section pendant les questions.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SLIDE 12 — BILAN : 3 CHOIX + 2 LIMITES (45 sec)       -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="slide">
+    <div>
+        <div class="slide-header">
+            <span class="section-badge crit">Bilan</span>
+            <h2 class="slide-title">3 choix que je défends · 2 limites assumées</h2>
+        </div>
+        <div class="grid-3" style="margin-bottom: 0.8rem;">
+            <div class="card card-accent-green" style="font-size: 0.83rem;">
+                <div class="card-title">Choix 1 — Monolithe modulaire</div>
+                <p>Microservices rejeté en J2. Contexte : MVP 4 jours + équipe junior. Monolithe livrable J4. Refactoring services V2 si usage prouvé post-lancement.</p>
+                <p class="mt-1"><small>Preuve : decision log J2 #2 · décision Pierre (A architecture)</small></p>
+            </div>
+            <div class="card card-accent-green" style="font-size: 0.83rem;">
+                <div class="card-title">Choix 2 — Couper l'IA</div>
+                <p>US07 matching IA coupée au profit de filtres avancés. 80 % du besoin couvert avec 15 % de l'effort. IA non ignorée — documentée roadmap V2.</p>
+                <p class="mt-1"><small>Preuve : T1 Change Request · decision log J3 #6</small></p>
+            </div>
+            <div class="card card-accent-green" style="font-size: 0.83rem;">
+                <div class="card-title">Choix 3 — Investir en pair-prog</div>
+                <p>2 h dédiées à former Lucas J2 matin. Résultat : 0 h de blocage PostgreSQL sur le reste du projet. ROI immédiat, 0 dette technique JS/DB.</p>
+                <p class="mt-1"><small>Preuve : journal de bord J2 · planning réel</small></p>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="limit-card" style="font-size: 0.83rem;">
+                <div class="limit-label">Limite 1 — Couverture tests</div>
+                <p>Coverage actuel : <strong>35 %</strong>. Cible initiale : 70 %. Tests E2E coupés J4 pour prioriser E7/E8. Si j'avais une semaine de plus : tests automatisés en première priorité, avant toute nouvelle feature.</p>
+            </div>
+            <div class="limit-card" style="font-size: 0.83rem;">
+                <div class="limit-label">Limite 2 — Rétention alumni</div>
+                <p>Le vrai risque n'est pas technique : convaincre les alumni de maintenir leur profil actif. Non résolu en MVP. Piste V2 identifiée : import automatique LinkedIn + notification de pertinence.</p>
+            </div>
+        </div>
+        <div class="success-box mt-2" style="margin: 0.8rem 0 0;">
+            <div class="success-box-title">Ce que j'ai appris — compétence personnelle développée</div>
+            <p>Décider avec 80 % d'information. J3 : 3 options comparées en 30 min, recommandation défendue devant l'équipe. Avant ce module : j'aurais demandé plus de temps. Maintenant : une décision imparfaite et rapide vaut mieux qu'une décision parfaite et tardive.</p>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<nav>
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8592;</button>
+    <span class="nav-counter" id="nav-counter">1 / 8</span>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8594;</button>
+</nav>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    const total = slides.length;
+
+    function update() {
+        slides.forEach((s, i) => {
+            s.classList.remove('active', 'prev');
+            if (i === current) s.classList.add('active');
+            else if (i < current) s.classList.add('prev');
+        });
+        const label = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        document.getElementById('counter').textContent = label;
+        document.getElementById('nav-counter').textContent = `${current + 1} / ${total}`;
+        document.getElementById('progress').style.width = `${((current + 1) / total) * 100}%`;
+    }
+
+    function changeSlide(dir) {
+        current = Math.max(0, Math.min(total - 1, current + dir));
+        update();
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+    });
+
+    // Touch support
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+    });
+
+    update();
+</script>
+</body>
+</html>
